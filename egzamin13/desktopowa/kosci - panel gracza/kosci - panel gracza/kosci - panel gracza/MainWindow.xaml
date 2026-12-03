@@ -1,0 +1,59 @@
+﻿<Window x:Class="kosci___panel_gracza.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:kosci___panel_gracza"
+        mc:Ignorable="d"
+        Title="Kości – panel gracza" Height="540" Width="720" ResizeMode="CanMinimize" >
+    <Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Gra w kości"  FontSize="22" FontWeight="Bold"/>
+                <GroupBox Header="Dane gracza" Margin="10">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="login:" Width="50"/>
+                            <TextBox Name="txtLogin" Width="100" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Haslo:" Width="50"/>
+                            <TextBox Name="txtHaslo" Width="100" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Klucz:" Width="50"/>
+                            <TextBox Name="txtKlucz" Width="100" Height="30"/>
+                        </StackPanel>
+                        <Button Name="btnZaszyfruj" Content="Zaszyfruj i Zapisz" Margin="10" Click="btnZaszyfruj_Click"/>
+                        <Button Name="btnOdszyfruj" Content="Odszyfruj" Margin="10" IsEnabled="False" Click="btnOdszyfruj_Click"/>
+                    </StackPanel>
+
+                </GroupBox>
+
+                <TextBlock Name="zaszyLog" Text="Zaszyfrowany login: -" FontFamily="Consolas" Height="20" HorizontalAlignment="Center"/>
+                <TextBlock Name="zaszyHaslo" Text="Zaszyfrowane haslo: -" FontFamily="Consolas" Height="20" HorizontalAlignment="Center"/>
+
+            </StackPanel>
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <GroupBox Name="SekcjaRzucKoscmi" Header="Rzut kośćmi" IsEnabled="True">
+                    <StackPanel>
+                        <ComboBox Name="cbRzuty" SelectedIndex="4">
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="3"/>
+                            <ComboBoxItem Content="4"/>
+                            <ComboBoxItem Content="5"/>
+                        </ComboBox>
+                        <StackPanel Name="panelKosci" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10"/>
+                     
+                        <TextBlock Name="txbWynikRzutu" Text="Wynik tego rzutu: 0pkt"  Height="20" HorizontalAlignment="Center"/>
+                        <TextBlock Name="txbWynikOgolny" Text="Wynik gry: 0 pkt"  Height="20" HorizontalAlignment="Center"/>
+                        <Button Name="btnRzuc" Content="RZUĆ KOŚĆMI" Margin="10" Click="btnRzuc_Click"/>
+                        <Button Name="btnResetuj" Content="RESETUJ WYNIK" Margin="10" Click="btnResetuj_Click"/>
+                    </StackPanel>
+
+                </GroupBox>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

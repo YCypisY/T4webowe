@@ -1,0 +1,21 @@
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\bin\Debug\net9.0-windows\kosci - panel gracza.exe
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\bin\Debug\net9.0-windows\kosci - panel gracza.deps.json
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\bin\Debug\net9.0-windows\kosci - panel gracza.runtimeconfig.json
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\bin\Debug\net9.0-windows\kosci - panel gracza.dll
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\bin\Debug\net9.0-windows\kosci - panel gracza.pdb
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\MainWindow.g.cs
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\App.g.cs
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza_MarkupCompile.cache
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza_MarkupCompile.lref
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\MainWindow.baml
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.g.resources
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.AssemblyInfoInputs.cache
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.AssemblyInfo.cs
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.csproj.CoreCompileInputs.cache
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.sourcelink.json
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.dll
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\refint\kosci - panel gracza.dll
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.pdb
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\kosci - panel gracza.genruntimeconfig.cache
+C:\Users\uczen\Documents\Kody\T4\T4webowe\egzamin13\desktopowa\Nowy folder\kosci - panel gracza\kosci - panel gracza\obj\Debug\net9.0-windows\ref\kosci - panel gracza.dll

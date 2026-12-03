@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\uczen\\Documents\\Kody\\T4\\T4webowe\\egzamin13\\desktopowa\\Nowy folder\\kosci - panel gracza\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EEF52509-B3FD-40CB-BE58-477C19B6B208}|kosci - panel gracza\\kosci - panel gracza.csproj|c:\\users\\uczen\\documents\\kody\\t4\\t4webowe\\egzamin13\\desktopowa\\nowy folder\\kosci - panel gracza\\kosci - panel gracza\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEF52509-B3FD-40CB-BE58-477C19B6B208}|kosci - panel gracza\\kosci - panel gracza.csproj|solutionrelative:kosci - panel gracza\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEF52509-B3FD-40CB-BE58-477C19B6B208}|kosci - panel gracza\\kosci - panel gracza.csproj|c:\\users\\uczen\\documents\\kody\\t4\\t4webowe\\egzamin13\\desktopowa\\nowy folder\\kosci - panel gracza\\kosci - panel gracza\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{EEF52509-B3FD-40CB-BE58-477C19B6B208}|kosci - panel gracza\\kosci - panel gracza.csproj|solutionrelative:kosci - panel gracza\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEF52509-B3FD-40CB-BE58-477C19B6B208}|kosci - panel gracza\\kosci - panel gracza.csproj|c:\\users\\uczen\\documents\\kody\\t4\\t4webowe\\egzamin13\\desktopowa\\nowy folder\\kosci - panel gracza\\kosci - panel gracza\\szyfrvigenere.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEF52509-B3FD-40CB-BE58-477C19B6B208}|kosci - panel gracza\\kosci - panel gracza.csproj|solutionrelative:kosci - panel gracza\\szyfrvigenere.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SzyfrVigenere.cs",
+              "DocumentMoniker": "C:\\Users\\uczen\\Documents\\Kody\\T4\\T4webowe\\egzamin13\\desktopowa\\Nowy folder\\kosci - panel gracza\\kosci - panel gracza\\SzyfrVigenere.cs",
+              "RelativeDocumentMoniker": "kosci - panel gracza\\SzyfrVigenere.cs",
+              "ToolTip": "C:\\Users\\uczen\\Documents\\Kody\\T4\\T4webowe\\egzamin13\\desktopowa\\Nowy folder\\kosci - panel gracza\\kosci - panel gracza\\SzyfrVigenere.cs",
+              "RelativeToolTip": "kosci - panel gracza\\SzyfrVigenere.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAQwDIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T13:28:44.308Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\uczen\\Documents\\Kody\\T4\\T4webowe\\egzamin13\\desktopowa\\Nowy folder\\kosci - panel gracza\\kosci - panel gracza\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "kosci - panel gracza\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\uczen\\Documents\\Kody\\T4\\T4webowe\\egzamin13\\desktopowa\\Nowy folder\\kosci - panel gracza\\kosci - panel gracza\\MainWindow.xaml",
+              "RelativeToolTip": "kosci - panel gracza\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-01T13:26:22.818Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\uczen\\Documents\\Kody\\T4\\T4webowe\\egzamin13\\desktopowa\\Nowy folder\\kosci - panel gracza\\kosci - panel gracza\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "kosci - panel gracza\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\uczen\\Documents\\Kody\\T4\\T4webowe\\egzamin13\\desktopowa\\Nowy folder\\kosci - panel gracza\\kosci - panel gracza\\MainWindow.xaml.cs",
+              "RelativeToolTip": "kosci - panel gracza\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T13:26:22.291Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
