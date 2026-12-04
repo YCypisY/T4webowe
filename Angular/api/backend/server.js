@@ -17,23 +17,23 @@ app.use(express.json()); //przeylani danych w formacie json
 
 // inicjowanie tabeli w pg
 async function initDatabase(){
-    await pool.query(`create table users(
+    await pool.query(`create table IF NOT EXISTS users(
 	id SERIAL primary key,
 	email VARCHAR(255) unique not null,
 	password_hash VARCHAR(255) not null,
 	created_at TIMESTAMP default current_timestamp 
 )`);
-};
 
-// dodawanie admina do bazy
-const checkUser = await pool.query('SELECT id FROM users WHERE email = $1', ['admin@example.com']);
-if(checkUser.rows.length == 0){
-    const hash = await bcrypt.hash('Admin123!', 10);
-    await pool.query('INSERT INTP users (email, password_hash) VALUES ($1, $2)', ['admin@example.com', hash]);
-    console.log("Utworzono konto admina...");
 
+    // dodawanie admina do bazy
+    const checkUser = await pool.query('SELECT id FROM users WHERE email = $1', ['admin@example.com']);
+    if(checkUser.rows.length == 0){
+        const hash = await bcrypt.hash('Admin123!', 10);
+        await pool.query('INSERT INTO users (email, password_hash) VALUES ($1, $2)', ['admin@example.com', hash]);
+        console.log("Utworzono konto admina...");
+
+    }
 }
-
 
 // endpoint rejerstracja użytkownika
 app.post('/api/register', async(req, res)=> {
@@ -115,7 +115,10 @@ const verifyToken = (req, res,next)=>{
 app.get('/api/profile', verifyToken, async(req,res)=>{
     try{
         const result = await pool.query('SELECT id,email,created_at FROM users where id = $1', [req.user.id]);
-
+        if(result.rows.length === 0){
+            return res.status(404).json({message: 'Uzytkownik nie istnieje lub profil nie moze byc zaladowany.'})
+        }
+        return res.json({message: 'Witaj w profilu...', user:result.rows[0] });
 
     }catch(err){
         console.error(err);
@@ -124,3 +127,14 @@ app.get('/api/profile', verifyToken, async(req,res)=>{
 });
 
 
+// inicjacja
+
+initDatabase()
+.then(() => {
+    app.listen(PORT, () => {
+       console.log("Serwer działa na http://localhost") 
+    });
+}).
+catch((err) =>{
+    console.log("Nie udało sie polaczyc z baza...", err)
+});
