@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 3000;
 const SECRET_KEY = process.env.JWT_SECRET;
 
 app.use(cors()); //pozowlenie na laczenie z angularem 4200
-app.use(express.json()); //przeylani danych w formacie json
+app.use(express.json()); //przesylanie danych w formacie json
 
 // inicjowanie tabeli w pg
 async function initDatabase(){
@@ -62,7 +62,7 @@ app.post('/api/register', async(req, res)=> {
 
 // endpoint logowania
 app.post('/api/login', async(req, res)=>{
-    const {email, passowrd} = req.body;
+    const {email, password} = req.body;
     try{
         const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
         const user = result.rows[0]
@@ -70,7 +70,7 @@ app.post('/api/login', async(req, res)=>{
             return res.status(401).json({message: "Nieprawidlowy email lub haslo."})
         }
 
-        const isPasswordValid = await bcrypt.compare(passowrd, user.password_hash);
+        const isPasswordValid = await bcrypt.compare(password, user.password_hash);
         if(!isPasswordValid){
             return res.status(401).json({message: "Nieprawidlowy email lub haslo."})
         }
@@ -124,6 +124,45 @@ app.get('/api/profile', verifyToken, async(req,res)=>{
         console.error(err);
         return res.status(500).json({message: "Wystapil nieoczekiwany blad. Przykro nam... Skrucha.."})
     }
+});
+
+
+//wyswietlanie wszystkich uzytkownikow: id, email, created_at
+
+app.get('/api/users', verifyToken, async(req,res)=>{
+  
+    try{
+        const result = await pool.query('Select id,email,created_at from users');
+        if(result.rows.length === 0){
+            return res.status(404).json({message: 'Nie mozna zadnych uzytkownikow.'})
+            
+        }
+        return res.status(200).json({message: "Uzytkownicy przeslani", users:result.rows})
+        
+    }catch(err){
+        console.log(err);
+        return res.status(500).json({message: "Wystapil nieoczekiwany blad. Przykro nam... Skrucha.."})
+    }
+
+});
+
+app.get('/api/user', verifyToken, async(req,res)=>{
+
+    const {email} = req.body;
+    
+    try{
+        const result = await pool.query('Select * from users where email = $1', [email]);
+        if(result.rows.length === 0){
+            return res.status(404).json({message: 'Nie ma uzytkownika.'})
+            
+        }
+        return res.status(200).json({message: "Uzytkownik przeslany", user:result.rows[0]})
+
+    }catch(err){
+        console.log(err);
+        return res.status(500).json({message: "Wystapil nieoczekiwany blad. Przykro nam... Skrucha.."})
+    }
+
 });
 
 
