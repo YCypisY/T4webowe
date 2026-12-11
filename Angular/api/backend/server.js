@@ -17,12 +17,25 @@ app.use(express.json()); //przesylanie danych w formacie json
 
 // inicjowanie tabeli w pg
 async function initDatabase(){
-    await pool.query(`create table IF NOT EXISTS users(
-	id SERIAL primary key,
-	email VARCHAR(255) unique not null,
-	password_hash VARCHAR(255) not null,
-	created_at TIMESTAMP default current_timestamp 
-)`);
+   await pool.query(`
+    CREATE TABLE IF NOT EXISTS users (
+        id SERIAL PRIMARY KEY,
+        email VARCHAR(255) UNIQUE NOT NULL,
+        password_hash VARCHAR(255) NOT NULL,
+        display_name VARCHAR(100),
+        bio TEXT,
+        role VARCHAR(30) DEFAULT 'user',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    `);
+
+    // Dodanie nowych kolumn do istniejącej tabeli
+    await pool.query(`
+        ALTER TABLE users
+        ADD COLUMN IF NOT EXISTS display_name VARCHAR(100),
+        ADD COLUMN IF NOT EXISTS bio TEXT,
+        ADD COLUMN IF NOT EXISTS role VARCHAR(30) DEFAULT 'user'
+    `);
 
 
     // dodawanie admina do bazy
@@ -96,7 +109,7 @@ app.post('/api/login', async(req, res)=>{
 // Middleware do weryfikacji tokenu JWT
 const verifyToken = (req, res,next)=>{
     const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1];  //Bearer Token
+    const token = authHeader && authHeader.split(' ')[1]; 
     if(!token){
         return res.status(403).json({message: "Brak tokenu."});
     }
@@ -112,17 +125,58 @@ const verifyToken = (req, res,next)=>{
 
 
 // endpoint do profilu
-app.get('/api/profile', verifyToken, async(req,res)=>{
-    try{
-        const result = await pool.query('SELECT id,email,created_at FROM users where id = $1', [req.user.id]);
-        if(result.rows.length === 0){
-            return res.status(404).json({message: 'Uzytkownik nie istnieje lub profil nie moze byc zaladowany.'})
-        }
-        return res.json({message: 'Witaj w profilu...', user:result.rows[0] });
+app.patch('/api/profile', verifyToken, async (req, res) => {
+    const { display_name, bio } = req.body;
 
-    }catch(err){
+    if (display_name === undefined && bio === undefined) {
+        return res.status(400).json({
+            message: 'Nie podano żadnych danych do aktualizacji.'
+        });
+    }
+
+    if (
+        (display_name !== undefined &&
+            (typeof display_name !== 'string' ||
+             display_name.trim().length === 0 ||
+             display_name.length > 100)) ||
+        (bio !== undefined &&
+            (typeof bio !== 'string' || bio.length > 2000))
+    ) {
+        return res.status(400).json({
+            message: 'Nieprawidłowe dane profilu.'
+        });
+    }
+
+    try {
+        const result = await pool.query(`
+            UPDATE users
+            SET
+                display_name = COALESCE($1, display_name),
+                bio = COALESCE($2, bio)
+            WHERE id = $3
+            RETURNING id, email, display_name, bio, role, created_at
+        `, [
+            display_name === undefined ? null : display_name.trim(),
+            bio === undefined ? null : bio,
+            req.user.id
+        ]);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Użytkownik nie istnieje.'
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Profil został zaktualizowany.',
+            user: result.rows[0]
+        });
+
+    } catch (err) {
         console.error(err);
-        return res.status(500).json({message: "Wystapil nieoczekiwany blad. Przykro nam... Skrucha.."})
+        return res.status(500).json({
+            message: 'Błąd serwera.'
+        });
     }
 });
 
@@ -163,6 +217,65 @@ app.get('/api/user', verifyToken, async(req,res)=>{
         return res.status(500).json({message: "Wystapil nieoczekiwany blad. Przykro nam... Skrucha.."})
     }
 
+});
+
+
+//zmiena hasla
+app.patch('/api/change-password', verifyToken, async (req, res) => {
+    const { oldPassword, newPassword } = req.body;
+
+    if (!oldPassword || !newPassword) {
+        return res.status(400).json({
+            message: 'Podaj obecne i nowe hasło.'
+        });
+    }
+
+    if (newPassword.length < 8) {
+        return res.status(400).json({
+            message: 'Nowe hasło musi mieć minimum 8 znaków.'
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            'SELECT password_hash FROM users WHERE id = $1',
+            [req.user.id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Użytkownik nie istnieje.'
+            });
+        }
+
+        const isPasswordValid = await bcrypt.compare(
+            oldPassword,
+            result.rows[0].password_hash
+        );
+
+        if (!isPasswordValid) {
+            return res.status(400).json({
+                message: 'Obecne hasło jest nieprawidłowe.'
+            });
+        }
+
+        const newPasswordHash = await bcrypt.hash(newPassword, 10);
+
+        await pool.query(
+            'UPDATE users SET password_hash = $1 WHERE id = $2',
+            [newPasswordHash, req.user.id]
+        );
+
+        return res.status(200).json({
+            message: 'Hasło zostało zmienione.'
+        });
+
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({
+            message: 'Błąd serwera.'
+        });
+    }
 });
 
 
